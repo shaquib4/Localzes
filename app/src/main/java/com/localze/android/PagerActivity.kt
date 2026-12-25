@@ -6,9 +6,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
-import kotlinx.android.synthetic.main.view_pager.*
 
 class PagerActivity: AppCompatActivity() {
+
+    private val tabs: com.google.android.material.tabs.TabLayout
+        get() = findViewById(R.id.tabs)
+
+    private val viewPager: androidx.viewpager.widget.ViewPager
+        get() = findViewById(R.id.viewPager)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.view_pager)

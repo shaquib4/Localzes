@@ -15,9 +15,12 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.localze.android.Adapters.AdapterIntroSlide
 import com.localze.android.Modals.IntroSlide
-import kotlinx.android.synthetic.main.activity_intro_slider.*
 
 class IntroSliderActivity : AppCompatActivity() {
+
+    private val view_pager2: androidx.viewpager2.widget.ViewPager2
+        get() = findViewById(R.id.view_pager2)
+
     private lateinit var btnNext: Button
     private lateinit var btnGetStarted: Button
     private lateinit var btnAnim: Animation

@@ -8,10 +8,28 @@ import android.view.View
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.database.DatabaseReference
-import kotlinx.android.synthetic.main.activity_registerdetails.*
 import util.ConnectionManager
 
 class Registerdetails : AppCompatActivity() {
+
+    private val rl_Register: android.widget.RelativeLayout
+        get() = findViewById(R.id.rl_Register)
+
+    private val edtregName: android.widget.EditText
+        get() = findViewById(R.id.edtregName)
+
+    private val edtregemail: android.widget.EditText
+        get() = findViewById(R.id.edtregemail)
+
+    private val btnReg: android.widget.Button
+        get() = findViewById(R.id.btnReg)
+
+    private val rl_retryRegister: android.widget.RelativeLayout
+        get() = findViewById(R.id.rl_retryRegister)
+
+    private val retryRegister: android.widget.Button
+        get() = findViewById(R.id.retryRegister)
+
 
     private lateinit var auth: FirebaseAuth
     var firebaseUser: FirebaseUser?=null

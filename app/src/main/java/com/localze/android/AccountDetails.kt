@@ -7,9 +7,27 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
-import kotlinx.android.synthetic.main.activity_account_details.*
 
 class AccountDetails : AppCompatActivity() {
+
+    private val accDetail: android.widget.RelativeLayout
+        get() = findViewById(R.id.accDetail)
+
+    private val edtAccountNumber: android.widget.EditText
+        get() = findViewById(R.id.edtAccountNumber)
+
+    private val edtIFSC: android.widget.EditText
+        get() = findViewById(R.id.edtIFSC)
+
+    private val edtBeneficiaryName: android.widget.EditText
+        get() = findViewById(R.id.edtBeneficiaryName)
+
+    private val spn_type: android.widget.Spinner
+        get() = findViewById(R.id.spn_type)
+
+    private val addDetails: android.widget.Button
+        get() = findViewById(R.id.addDetails)
+
     private lateinit var auth: FirebaseAuth
     private lateinit var databaseReference: DatabaseReference
     override fun onCreate(savedInstanceState: Bundle?) {

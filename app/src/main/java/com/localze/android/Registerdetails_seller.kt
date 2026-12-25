@@ -7,10 +7,28 @@ import android.util.Patterns
 import android.view.View
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
-import kotlinx.android.synthetic.main.activity_registerdetails_seller.*
 import util.ConnectionManager
 
 class Registerdetails_seller : AppCompatActivity() {
+
+    private val rl_RegisterSeller: android.widget.RelativeLayout
+        get() = findViewById(R.id.rl_RegisterSeller)
+
+    private val edtregNameSeller: android.widget.EditText
+        get() = findViewById(R.id.edtregNameSeller)
+
+    private val edtregemailSeller: android.widget.EditText
+        get() = findViewById(R.id.edtregemailSeller)
+
+    private val btnRegSeller: android.widget.Button
+        get() = findViewById(R.id.btnRegSeller)
+
+    private val rl_retryRegisterSeller: android.widget.RelativeLayout
+        get() = findViewById(R.id.rl_retryRegisterSeller)
+
+    private val retryRegisterSeller: android.widget.Button
+        get() = findViewById(R.id.retryRegisterSeller)
+
     private lateinit var auth: FirebaseAuth
     var firebaseUser: FirebaseUser? = null
     override fun onCreate(savedInstanceState: Bundle?) {

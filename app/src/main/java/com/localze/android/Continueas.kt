@@ -7,10 +7,28 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.database.*
-import kotlinx.android.synthetic.main.activity_continueas.*
 import util.ConnectionManager
 
 class Continueas : AppCompatActivity() {
+
+    private val rl_continueAs: android.widget.RelativeLayout
+        get() = findViewById(R.id.rl_continueAs)
+
+    private val btnseller: android.widget.Button
+        get() = findViewById(R.id.btnseller)
+
+    private val btnCustomer: android.widget.Button
+        get() = findViewById(R.id.btnCustomer)
+
+    private val progress_continue: android.widget.ProgressBar
+        get() = findViewById(R.id.progress_continue)
+
+    private val rl_retryContinueAs: android.widget.RelativeLayout
+        get() = findViewById(R.id.rl_retryContinueAs)
+
+    private val retryContinueAs: android.widget.Button
+        get() = findViewById(R.id.retryContinueAs)
+
     var firebaseUser: FirebaseUser? = null
     private lateinit var userDatabase: DatabaseReference
 

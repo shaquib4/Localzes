@@ -9,10 +9,22 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.messaging.FirebaseMessaging
-import kotlinx.android.synthetic.main.activity_main.*
 import util.ConnectionManager
 
 class MainActivity : AppCompatActivity() {
+
+    private val rl_main: android.widget.RelativeLayout
+        get() = findViewById(R.id.rl_main)
+
+    private val edtmobile: android.widget.EditText
+        get() = findViewById(R.id.edtmobile)
+
+    private val btnRegButton: android.widget.Button
+        get() = findViewById(R.id.btnRegButton)
+
+    private val rl_retryMain: android.widget.RelativeLayout
+        get() = findViewById(R.id.rl_retryMain)
+
     private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {

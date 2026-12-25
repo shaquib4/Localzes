@@ -8,7 +8,6 @@ import androidx.appcompat.app.AppCompatActivity
 import com.localze.android.Adapters.ExpandableListViewAdapter
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
-import kotlinx.android.synthetic.main.activity_accounts.*
 import java.util.*
 import kotlin.collections.HashMap
 import kotlin.collections.List
@@ -16,6 +15,13 @@ import kotlin.collections.MutableList
 import kotlin.collections.set
 
 class Accounts : AppCompatActivity() {
+
+    private val expand: android.widget.ExpandableListView
+        get() = findViewById(R.id.expand)
+
+    private val bottom_navAcc: com.google.android.material.bottomnavigation.BottomNavigationView
+        get() = findViewById(R.id.bottom_navAcc)
+
     private lateinit var listViewAdapter: ExpandableListViewAdapter
     private lateinit var menu: List<String>
     private lateinit var item: HashMap<String, List<String>>

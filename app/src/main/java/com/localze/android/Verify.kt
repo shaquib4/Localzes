@@ -12,11 +12,20 @@ import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.*
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
-import kotlinx.android.synthetic.main.activity_verify.*
 import java.util.HashMap
 import java.util.concurrent.TimeUnit
 
 class Verify : AppCompatActivity() {
+
+    private val otp: com.chaos.view.PinView
+        get() = findViewById(R.id.otp)
+
+    private val progress_verify: android.widget.ProgressBar
+        get() = findViewById(R.id.progress_verify)
+
+    private val retryOTP: android.widget.Button
+        get() = findViewById(R.id.retryOTP)
+
     private lateinit var auth: FirebaseAuth
     private lateinit var lastDigit: TextView
     var userDatabase: DatabaseReference? = null
