@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/refresh_paper"
     android:orientation="vertical"
 
     tools:context=".Home">
@@ -14,45 +15,75 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/txtWelcome"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/refreshHomeHeader"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:layout_margin="@dimen/_10sdp"
-            android:fontFamily="@font/montserrat_bold"
-            android:text="@string/welcome_to_localze"
-            android:textColor="#de4500"
-            android:textSize="@dimen/_15ssp"
-            tools:ignore="RelativeOverlap" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
 
-        <ImageView
-            android:id="@+id/imgScan"
-            android:layout_width="@dimen/_38sdp"
-            android:layout_height="@dimen/_38sdp"
-            android:layout_alignParentEnd="true"
-            android:layout_margin="5dp"
-            android:contentDescription="@string/todo"
-            android:src="@drawable/qr_scan" />
+            <TextView
+                android:id="@+id/txtWelcome"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:text="@string/refresh_nearby_heading"
+                android:textColor="@color/refresh_ink"
+                android:textSize="20sp" />
+
+            <ImageView
+                android:id="@+id/imgScan"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="9dp"
+                android:background="@drawable/localze_refresh_chip"
+                android:contentDescription="@string/refresh_scan_description"
+                android:src="@drawable/qr_scan" />
+        </LinearLayout>
 
         <View
             android:id="@+id/view1"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_below="@id/imgScan"
-            android:background="#d3d3d3" />
+            android:layout_below="@id/refreshHomeHeader"
+            android:background="@color/refresh_stroke" />
+
+        <TextView
+            android:id="@+id/txtRefreshBrowseCategories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/view1"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/montserrat_semibold"
+            android:text="@string/refresh_browse_label"
+            android:textColor="@color/refresh_ink"
+            android:textSize="14sp" />
 
         <HorizontalScrollView
             android:id="@+id/category"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/view1"
+            android:layout_below="@id/txtRefreshBrowseCategories"
+            android:clipToPadding="false"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:scrollbars="none">
 
             <androidx.cardview.widget.CardView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="5dp">
+                android:layout_marginBottom="8dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/refresh_panel">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -67,10 +98,10 @@
 
                         <ImageView
                             android:id="@+id/imgAll"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/ic_baseline_category_24"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/all" />
 
 
                         <TextView
@@ -80,8 +111,9 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/montserrat_medium"
                             android:text="@string/all"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
 
@@ -93,10 +125,10 @@
 
                         <ImageView
                             android:id="@+id/imgGrocery"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/grocery"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/grocery" />
 
 
                         <TextView
@@ -106,8 +138,9 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/montserrat_medium"
                             android:text="@string/grocery"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -118,10 +151,10 @@
 
                         <ImageView
                             android:id="@+id/imgFood"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/food"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/food" />
 
 
                         <TextView
@@ -133,8 +166,9 @@
                             android:gravity="center"
                             android:text="@string/food"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -145,10 +179,10 @@
 
                         <ImageView
                             android:id="@+id/imgElectronics"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/electronics"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/electronics" />
 
 
                         <TextView
@@ -160,8 +194,9 @@
                             android:gravity="center"
                             android:text="@string/electronics"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -172,10 +207,10 @@
 
                         <ImageView
                             android:id="@+id/imgFashion"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/fashion"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/fashion" />
 
 
                         <TextView
@@ -187,8 +222,9 @@
                             android:gravity="center"
                             android:text="@string/fashion"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -199,10 +235,10 @@
 
                         <ImageView
                             android:id="@+id/imgMobiles"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/mobiles"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/mobiles" />
 
 
                         <TextView
@@ -214,8 +250,9 @@
                             android:gravity="center"
                             android:text="@string/mobiles"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -226,10 +263,10 @@
 
                         <ImageView
                             android:id="@+id/imgHome"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/home"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/home" />
 
 
                         <TextView
@@ -241,8 +278,9 @@
                             android:gravity="center"
                             android:text="@string/home"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -253,10 +291,10 @@
 
                         <ImageView
                             android:id="@+id/imgBeauty"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/beauty"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/beauty" />
 
 
                         <TextView
@@ -268,8 +306,9 @@
                             android:gravity="center"
                             android:text="@string/beauty"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -280,10 +319,10 @@
 
                         <ImageView
                             android:id="@+id/imgAppliances"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/appliances"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/appliances" />
 
 
                         <TextView
@@ -295,8 +334,9 @@
                             android:gravity="center"
                             android:text="@string/appliances"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -307,10 +347,10 @@
 
                         <ImageView
                             android:id="@+id/imgToys"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/toys"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/toys_amp_kids" />
 
 
                         <TextView
@@ -322,8 +362,9 @@
                             android:gravity="center"
                             android:text="@string/toys_amp_kids"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
 
@@ -335,10 +376,10 @@
 
                         <ImageView
                             android:id="@+id/imgSports"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/sports"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/sports" />
 
 
                         <TextView
@@ -350,8 +391,9 @@
                             android:gravity="center"
                             android:text="@string/sports"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -362,10 +404,10 @@
 
                         <ImageView
                             android:id="@+id/imgBooks"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/books"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/books" />
 
 
                         <TextView
@@ -377,8 +419,9 @@
                             android:gravity="center"
                             android:text="@string/books"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -389,10 +432,10 @@
 
                         <ImageView
                             android:id="@+id/imgAutomobiles"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/automobiles"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/automobiles" />
 
 
                         <TextView
@@ -404,8 +447,9 @@
                             android:gravity="center"
                             android:text="@string/automobiles"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -416,10 +460,10 @@
 
                         <ImageView
                             android:id="@+id/imgFitness"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/fitness"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/fitness" />
 
 
                         <TextView
@@ -431,8 +475,9 @@
                             android:gravity="center"
                             android:text="@string/fitness"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -443,10 +488,10 @@
 
                         <ImageView
                             android:id="@+id/imgHealth"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/health"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/healthcare" />
 
 
                         <TextView
@@ -458,8 +503,9 @@
                             android:gravity="center"
                             android:text="@string/healthcare"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -470,10 +516,10 @@
 
                         <ImageView
                             android:id="@+id/imgTravel"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/travel"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/travel" />
 
 
                         <TextView
@@ -485,8 +531,9 @@
                             android:gravity="center"
                             android:text="@string/travel"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -497,10 +544,10 @@
 
                         <ImageView
                             android:id="@+id/imgGaming"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/gaming"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/gaming" />
 
 
                         <TextView
@@ -512,8 +559,9 @@
                             android:gravity="center"
                             android:text="@string/gaming"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -524,10 +572,10 @@
 
                         <ImageView
                             android:id="@+id/imgOthers"
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/ic_baseline_devices_other_24"
-                            android:contentDescription="@string/todo" />
+                            android:contentDescription="@string/others" />
 
 
                         <TextView
@@ -539,8 +587,9 @@
                             android:gravity="center"
                             android:text="@string/others"
                             android:textAlignment="center"
-                            android:textColor="#0f0f0f"
-                            android:textSize="@dimen/_10ssp" />
+                            android:textColor="@color/refresh_ink"
+                            android:importantForAccessibility="no"
+                            android:textSize="12sp" />
                     </RelativeLayout>
 
 
@@ -562,7 +611,7 @@
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_centerInParent="true"
-                android:contentDescription="@string/todo"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_empty" />
 
             <TextView
@@ -574,8 +623,11 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 android:fontFamily="@font/montserrat_bold"
                 android:text="@string/sorry_no_shops_found_in_your_city"
-                android:textColor="#696969"
-                android:textSize="@dimen/_12ssp" />
+                android:textColor="@color/refresh_muted"
+                android:gravity="center"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp" />
         </RelativeLayout>
 
 
@@ -585,8 +637,11 @@
             android:layout_height="wrap_content"
             android:layout_above="@id/bottom_navProducts"
             android:layout_below="@+id/category"
-            android:layout_marginTop="1dp"
-            android:padding="2dp"
+            android:layout_marginTop="8dp"
+            android:clipToPadding="false"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="60dp"
             android:visibility="gone"
             app:stackFromEnd="true"
             tools:listitem="@layout/shop_single_customer" />
@@ -613,16 +668,18 @@
             android:layout_margin="5dp"
             android:layout_width="wrap_content"
             android:id="@+id/switchButtonHome"
-            android:layout_height="@dimen/_25sdp"
+            android:layout_height="48dp"
             android:layout_above="@id/bottom_navProducts"
             android:layout_alignParentEnd="true"
-            android:background="@drawable/round2_btn"
+            android:background="@drawable/localze_refresh_filled"
+            android:backgroundTint="@null"
             android:fontFamily="@font/montserrat_bold"
-            android:paddingHorizontal="3dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
             android:text="@string/switch_screen"
             android:textAllCaps="false"
             android:textColor="#ffffff"
-            android:textSize="@dimen/_12ssp" />
+            android:textSize="12sp" />
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottom_navProducts"

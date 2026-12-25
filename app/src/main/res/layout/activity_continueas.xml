@@ -1,133 +1,205 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:background="@drawable/continue_as"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/refresh_paper">
 
-<RelativeLayout
-    android:id="@+id/rl_continueAs"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-    <TextView
+    <RelativeLayout
+        android:id="@+id/rl_continueAs"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_42sdp"
-        android:text="@string/continue_1"
-        android:textAlignment="center"
-        android:gravity="center"
-        android:textSize="@dimen/_18ssp"
-        android:fontFamily="@font/montserrat_bold"
-        android:textColor="#fff"
-        android:background="@drawable/border"
-        />
+        android:layout_height="match_parent">
 
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:paddingTop="32dp"
+                android:paddingBottom="32dp">
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/localze_refresh_chip"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="@string/refresh_brand"
+                    android:textColor="@color/refresh_forest"
+                    android:textSize="13sp"
+                    android:letterSpacing="0.13" />
 
-    <Button
-        android:layout_above="@+id/view"
-        android:id="@+id/btnseller"
-        android:layout_width="@dimen/_180sdp"
-        android:layout_height="@dimen/_35sdp"
-        android:layout_alignParentEnd="true"
-        android:elevation="5dp"
-        android:layout_marginEnd="@dimen/_20sdp"
-        android:layout_marginBottom="@dimen/_50sdp"
-        android:background="@drawable/proceed_to_add"
-        android:fontFamily="@font/montserrat_bold"
-        android:text="@string/as_seller"
-        android:textAllCaps="false"
-        android:textColor="#fff"
-        android:textSize="@dimen/_14ssp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:fontFamily="@font/montserrat_semibold"
+                    android:text="@string/refresh_brand_tag"
+                    android:textColor="@color/refresh_muted"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.08" />
 
-    <View
-        android:layout_width="1dp"
-        android:layout_height="1dp"
-        android:id="@+id/view"
-        android:layout_centerInParent="true"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="@string/refresh_role_heading"
+                    android:textColor="@color/refresh_ink"
+                    android:textSize="32sp"
+                    android:lineSpacingExtra="3dp" />
 
-    <Button
-        android:id="@+id/btnCustomer"
-        android:text="@string/as_customer"
-        android:layout_below="@id/view"
-        android:textAllCaps="false"
-        android:elevation="5dp"
-        android:textSize="@dimen/_14ssp"
-        android:fontFamily="@font/montserrat_bold"
-        android:textColor="#fff"
-        android:layout_marginStart="@dimen/_20sdp"
-        android:layout_width="@dimen/_180sdp"
-        android:layout_height="@dimen/_35sdp"
-android:layout_marginTop="@dimen/_50sdp"
-        android:background="@drawable/proceed_to_add" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:text="@string/refresh_role_intro"
+                    android:textColor="@color/refresh_muted"
+                    android:textSize="16sp" />
 
+                <Button
+                    android:id="@+id/btnCustomer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:layout_marginTop="36dp"
+                    android:background="@drawable/localze_refresh_filled"
+                    android:backgroundTint="@null"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="@string/refresh_customer_title"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="17sp" />
 
-    <ProgressBar
-        android:layout_centerInParent="true"
-        android:indeterminateDrawable="@drawable/progress_bar2"
-        android:indeterminateDuration="@android:integer/config_longAnimTime"
-        android:id="@+id/progress_continue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:text="@string/refresh_customer_detail"
+                    android:textColor="@color/refresh_muted"
+                    android:textSize="14sp" />
 
-        />
-</RelativeLayout>
+                <View
+                    android:id="@+id/view"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginBottom="22dp"
+                    android:background="@color/refresh_stroke"
+                    android:importantForAccessibility="no" />
+
+                <Button
+                    android:id="@+id/btnseller"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:background="@drawable/localze_refresh_outlined"
+                    android:backgroundTint="@null"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="@string/refresh_seller_title"
+                    android:textAllCaps="false"
+                    android:textColor="@color/refresh_forest"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:text="@string/refresh_seller_detail"
+                    android:textColor="@color/refresh_muted"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <ProgressBar
+            android:id="@+id/progress_continue"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_centerInParent="true"
+            android:indeterminateTint="@color/refresh_forest"
+            android:background="@drawable/localze_refresh_chip"
+            android:padding="10dp"
+            android:elevation="8dp"
+            android:visibility="gone" />
+    </RelativeLayout>
+
     <RelativeLayout
         android:id="@+id/rl_retryContinueAs"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/lost"
+        android:background="@color/refresh_paper"
         android:visibility="invisible">
 
-        <TextView
-            android:id="@+id/txtOhNo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/_20sdp"
-            android:fontFamily="@font/montserrat_bold"
-            android:text="@string/oh_no"
-            android:textSize="@dimen/_15ssp" />
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:padding="24dp">
 
-        <TextView
-            android:id="@+id/txtLost"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/txtOhNo"
-            android:layout_centerHorizontal="true"
-            android:layout_marginStart="@dimen/_20sdp"
-            android:layout_marginTop="@dimen/_80sdp"
-            android:fontFamily="@font/montserrat_bold"
-            android:text="@string/no_internet_connection"
-            android:textSize="@dimen/_15ssp" />
+                <TextView
+                    android:id="@+id/txtOhNo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/localze_refresh_chip"
+                    android:padding="12dp"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="@string/refresh_brand"
+                    android:textColor="@color/refresh_forest"
+                    android:textSize="13sp" />
 
+                <TextView
+                    android:id="@+id/txtLost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="@string/refresh_offline_title"
+                    android:textColor="@color/refresh_ink"
+                    android:textSize="32sp" />
 
-        <TextView
-            android:id="@+id/txtInternet"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/txtLost"
-            android:layout_centerHorizontal="true"
-            android:layout_marginStart="@dimen/_20sdp"
-            android:fontFamily="@font/montserrat_bold"
-            android:text="@string/please_connect_to_internet"
-            android:textSize="@dimen/_15ssp" />
+                <TextView
+                    android:id="@+id/txtInternet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:text="@string/refresh_offline_detail"
+                    android:textColor="@color/refresh_muted"
+                    android:textSize="16sp" />
 
-        <Button
-            android:id="@+id/retryContinueAs"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/_30sdp"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
-            android:layout_margin="@dimen/_10sdp"
-            android:background="@drawable/stroke"
-            android:elevation="5dp"
-            android:fontFamily="@font/montserrat_bold"
-            android:paddingHorizontal="@dimen/_30sdp"
-            android:text="@string/retry"
-            android:textColor="#de4500"
-            android:textSize="@dimen/_15ssp" />
-
-
+                <Button
+                    android:id="@+id/retryContinueAs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:layout_marginTop="32dp"
+                    android:background="@drawable/localze_refresh_filled"
+                    android:backgroundTint="@null"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="@string/retry"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="17sp" />
+            </LinearLayout>
+        </ScrollView>
     </RelativeLayout>
 </RelativeLayout>

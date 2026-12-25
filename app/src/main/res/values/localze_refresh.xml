@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="refresh_paper">#FFF8F1</color>
+    <color name="refresh_ink">#212B25</color>
+    <color name="refresh_muted">#52635B</color>
+    <color name="refresh_forest">#214E3A</color>
+    <color name="refresh_panel">#FFFFFF</color>
+    <color name="refresh_stroke">#E0E7E0</color>
+    <color name="refresh_ripple">#33809383</color>
+    <string name="refresh_brand">LOCALZE</string>
+    <string name="refresh_brand_tag">YOUR NEIGHBOURHOOD MARKET</string>
+    <string name="refresh_role_heading">Shop close.\nGrow together.</string>
+    <string name="refresh_role_intro">Choose how you want to use Localze.</string>
+    <string name="refresh_customer_title">Shop locally</string>
+    <string name="refresh_customer_detail">Discover stores and order from your neighbourhood.</string>
+    <string name="refresh_seller_title">Sell on Localze</string>
+    <string name="refresh_seller_detail">Set up your storefront and manage customer orders.</string>
+    <string name="refresh_offline_title">You’re offline</string>
+    <string name="refresh_offline_detail">Check your connection, then try again.</string>
+    <string name="refresh_nearby_heading">Discover local shops</string>
+    <string name="refresh_scan_description">Scan a shop QR code</string>
+    <string name="refresh_browse_label">Browse categories</string>
+</resources>

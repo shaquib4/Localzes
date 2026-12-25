@@ -29,6 +29,14 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
     private lateinit var currentAuth: FirebaseAuth
     private lateinit var intent: Intent
     private lateinit var firebaseUser: FirebaseUser
+    // Android 12 requires explicit mutability when targeting API 31+.
+    // These notifications open explicit activities and never require fill-in extras.
+    private fun notificationPendingIntent(destination: Intent): PendingIntent {
+        val flags = PendingIntent.FLAG_ONE_SHOT or
+            (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0)
+        return PendingIntent.getActivity(this, 0, destination, flags)
+    }
+
     override fun onMessageReceived(@NonNull remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
         //all notifications will be received here
@@ -314,7 +322,7 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val pendingIntent: PendingIntent =
-            PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_ONE_SHOT)
+            notificationPendingIntent(intent)
         val largeIcon: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.add_to_cart)
         val notificationSoundUri: Uri =
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -351,7 +359,7 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val pendingIntent: PendingIntent =
-            PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_ONE_SHOT)
+            notificationPendingIntent(intent)
         val largeIcon: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.add_to_cart)
         val notificationSoundUri: Uri =
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -401,7 +409,7 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
             }
         }
         val pendingIntent: PendingIntent =
-            PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_ONE_SHOT)
+            notificationPendingIntent(intent)
         val largeIcon: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.localze_shop)
         val notificationSoundUri: Uri =
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -445,7 +453,7 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
             }
         }
         val pendingIntent: PendingIntent =
-            PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_ONE_SHOT)
+            notificationPendingIntent(intent)
         val largeIcon: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.localze_shop)
         val notificationSoundUri: Uri =
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -481,7 +489,7 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val pendingIntent: PendingIntent =
-            PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_ONE_SHOT)
+            notificationPendingIntent(intent)
         val largeIcon: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.add_to_cart)
         val notificationSoundUri: Uri =
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -528,7 +536,7 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
             }
         }
         val pendingIntent: PendingIntent =
-            PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_ONE_SHOT)
+            notificationPendingIntent(intent)
         val largeIcon: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.localze_shop)
         val notificationSoundUri: Uri =
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -566,7 +574,7 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
 
         }
         val pendingIntent: PendingIntent =
-            PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_ONE_SHOT)
+            notificationPendingIntent(intent)
         val largeIcon: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.localze_shop)
         val notificationSoundUri: Uri =
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -616,7 +624,7 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val pendingIntent: PendingIntent =
-            PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_ONE_SHOT)
+            notificationPendingIntent(intent)
         val largeIcon: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.localze_shop)
         val notificationSoundUri: Uri =
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -677,7 +685,7 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
             }
         }
         val pendingIntent: PendingIntent =
-            PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_ONE_SHOT)
+            notificationPendingIntent(intent)
         val largeIcon: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.localze_shop)
         val notificationSoundUri: Uri =
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
